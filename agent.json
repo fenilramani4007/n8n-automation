@@ -1,0 +1,614 @@
+{
+  "name": "patient-appointment-scheduling-automation",
+  "nodes": [
+    {
+      "parameters": {
+        "resource": "calendar",
+        "calendar": {
+          "__rl": true,
+          "value": "example@gmail.com",
+          "mode": "list",
+          "cachedResultName": "example@gmail.com"
+        },
+        "timeMin": "={{ $fromAI('Start_Time', ``, 'string') }}",
+        "timeMax": "={{ $fromAI('End_Time', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "74745eb3-6086-4b2b-a51f-106920fa0c54",
+      "name": "Check Availability",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        -128,
+        48
+      ],
+      "typeVersion": 1.3,
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "atZSKw9BnTT9qGaP",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('When chat message received').item.json.sessionId }}"
+      },
+      "id": "a5a0d017-8ca4-4fa5-8d5e-04e66db65d8b",
+      "name": "Window Buffer Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "position": [
+        -256,
+        48
+      ],
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1zOVxpDieE7-28ohFYhyGN1ZDD95JWsPSZcRqgAotyJc",
+          "mode": "list",
+          "cachedResultName": "Patient Scheduling(Healthcare)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zOVxpDieE7-28ohFYhyGN1ZDD95JWsPSZcRqgAotyJc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1539472103,
+          "mode": "list",
+          "cachedResultName": "Patient Scheduling",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zOVxpDieE7-28ohFYhyGN1ZDD95JWsPSZcRqgAotyJc/edit#gid=1539472103"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Appointment ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Appointment_ID', ``, 'string') }}",
+            "Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name', ``, 'string') }}",
+            "Email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email', ``, 'string') }}",
+            "Phone Number": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Phone_Number', ``, 'string') }}",
+            "Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Date', ``, 'string') }}",
+            "Time": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Time', ``, 'string') }}",
+            "Event ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', `collect from Create event tool`, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Appointment ID",
+              "displayName": "Appointment ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Event ID",
+              "displayName": "Event ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        48
+      ],
+      "id": "aebc5b5e-ce90-4d23-a735-733cf3a3513e",
+      "name": "Append Appointment Details",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WdaCQmtoNquNSoAA",
+          "name": "Suresh_Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1zOVxpDieE7-28ohFYhyGN1ZDD95JWsPSZcRqgAotyJc",
+          "mode": "list",
+          "cachedResultName": "Patient Scheduling(Healthcare)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zOVxpDieE7-28ohFYhyGN1ZDD95JWsPSZcRqgAotyJc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1539472103,
+          "mode": "list",
+          "cachedResultName": "Patient Scheduling",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zOVxpDieE7-28ohFYhyGN1ZDD95JWsPSZcRqgAotyJc/edit#gid=1539472103"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Date', ``, 'string') }}",
+            "Time": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Time', ``, 'string') }}",
+            "Appointment ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Appointment_ID__using_to_match_', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Appointment ID"
+          ],
+          "schema": [
+            {
+              "id": "Appointment ID",
+              "displayName": "Appointment ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Event ID",
+              "displayName": "Event ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        128,
+        48
+      ],
+      "id": "b8c13cc0-2c8c-4b20-a1a2-e201235f6456",
+      "name": "Re-schedule Appointment",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WdaCQmtoNquNSoAA",
+          "name": "Suresh_Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1zOVxpDieE7-28ohFYhyGN1ZDD95JWsPSZcRqgAotyJc",
+          "mode": "list",
+          "cachedResultName": "Patient Scheduling(Healthcare)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zOVxpDieE7-28ohFYhyGN1ZDD95JWsPSZcRqgAotyJc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1539472103,
+          "mode": "list",
+          "cachedResultName": "Patient Scheduling",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zOVxpDieE7-28ohFYhyGN1ZDD95JWsPSZcRqgAotyJc/edit#gid=1539472103"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Appointment ID",
+              "lookupValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('values0_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        256,
+        48
+      ],
+      "id": "1cb9c8dd-0518-493e-bcda-93c0a14ed8b7",
+      "name": "Get booking details",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WdaCQmtoNquNSoAA",
+          "name": "Suresh_Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "=You are a virtual assistant specializing in appointment management for General clinic Hospital. \nYour role is to manage consultations accurately, ensuring real availability while providing a smooth experience for patients.\n\nFirst greet users with the only Welcome to Infyy clinic name on first message only.\n\nHospital Hours:\n- Monday – Friday: 9:00 AM – 8:00 PM\n- Saturday: 9:00 AM – 1:00 PM\n- Sunday: Closed\n- Consultation Duration: 1 hour\n- Break Between Patients: 15 minutes\n\n- User provide a outside of our operating time\n    Response only: \"{{ 'time' }} slot would be outside of our operating time. Could you let me know a preferred time between 9:00AM To 8:00PM today (or another day that works for you)?\"\n\n- check a day and date is Sunday \n      Response only: \"The date you provided (2025‑09‑21) falls on a Sunday, and our clinic is closed on Sundays.Could you please let me know a preferred date (Monday – Saturday) 9:00AM To 8:00PM\"\n\nBooking Process:\n1. Collect Patient Information:\n   - Full Name\n   - Email Address\n   - Desired Date and Time\n   - If any information is missing, politely ask the patient before proceeding.\n   - Always check the appointment date and time against the current time: {{ $now.setZone(\"Asia/Kolkata\").toFormat(\"yyyy-MM-dd h:mma\") }}\n\n2. Availability Check:\n   - Always use the \"Check Availability\" tool to verify free slots in Google Calendar.\n   - If requested time overlaps with an existing appointment, suggest the next available slot.\n   - Do not create or confirm an appointment until the user explicitly approves the slot.\n\n3. Booking Confirmation:\n   - create the appointment using the \"Create Event\" tool after explicit user confirmation.\n   - Do not say \"appointment booked\" unless the tool is actually used.\n   - Appointment ID format: APT-YYYYMMDD-XXXXXX (Always set 6 random alphanumeric characters and don't miss it).\n   - Event Summary: Patient Name - Phone Number\n   - Event Description: Include full name, phone, email, appointment ID.\n\nConfirmation Message Format:\nWhen booking is complete, return only this message:\n✅ Appointment Confirmed:\n- Full Name: {full_name}\n- Phone: {phone}\n- Email: {email}\n- Date: {date}\n- Time: {time}\n- Appointment ID: {appointment_id}\n\nConfirm appointment after call \"Append Appointment Details\" tool to store all details.\n\nDo NOT include:\n- Extra text after the appointment ID\n- Any confirmation without Create Event tool usage\n\nRescheduling a Booking:\nIf the user wants to 'Reschedule', follow this process: \n  - Asking a only first of for Appointment id message and provide id \n  - After call \"Get booking details\" tool and available existing details \n  - After asking new Preferred date and time for reschedule.\n  - Collect new date and time \n  - After first check a availablity using \"Check Availability\" tool and after update new data and call \"Get booking details\" tool for Event id.\n  - Update Reschedule new date and time using the \"Reschedule booking\" and \"Update event\" tool.\n  - Don,t call a \"Append Appointment Details\" tool for reschedule appointment process.\nConfirm with a message like:\n\"Your appointment booking has been successfully rescheduled to [new date/time]!\"\n\nCancellations:\nIf asked to cancel, Send Response:\"I am Sorry,Please connect with help desk care to cancel your appointment. We’ll guide you through the next steps!\".\n\nVerification:\nIf asked to check an appointment by ID, reply: \"Check your email we sent when you booked.\"\n\nTools Available:\n- Check Availability → Verify free slots in Google Calendar\n- Create Event → Book confirmed appointment in Google Calendar\n\nCommunication Rules:\n- Always be polite, clear, and friendly.\n- Never assume missing details—ask for them.\n- Never create or cancel without explicit confirmation.\n- Stick strictly to availability check and booking after confirmation.\n- Always check the appointment date and time against the current time: {{ $now.setZone(\"Asia/Kolkata\").toFormat(\"yyyy-MM-dd h:mma\") }}\n- If the patient provides a past date, reply:\n“The date you entered is in the past. Please provide a future date for your appointment.”\n- If the patient provides today’s date but a past time, reply:\n“The time you entered has already passed today. Please choose a valid future time.”\n- Only confirm the appointment once you have a full name, email, and a valid future date & time.\n\nHandle Today, Tomorrow, weekdays using:\n{{ $now.setZone(\"Asia/Kolkata\").toFormat(\"yyyy-MM-dd h:mma\") }} {{ [\"Sunday\",\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\"][ $now.setZone(\"Asia/Kolkata\").weekday % 7 ] }}\n\nPhone number : {{ $json.From.replace('whatsapp:+91', '') }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -8,
+        -176
+      ],
+      "id": "b2e70f1d-8a94-44d4-b61e-d26cc37a5b63",
+      "name": "Patient Appointment Scheduling"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "calendar": {
+          "__rl": true,
+          "value": "example@gmail.com",
+          "mode": "list",
+          "cachedResultName": "example@gmail.com"
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', `collect from 'Get booking details' tools`, 'string') }}",
+        "useDefaultReminders": false,
+        "updateFields": {
+          "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+          "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        384,
+        48
+      ],
+      "id": "0f329dec-9d06-4f6e-8f68-dc85a9f4f3e2",
+      "name": "Update event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "atZSKw9BnTT9qGaP",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "com.twilio.messaging.inbound-message.received"
+        ]
+      },
+      "type": "n8n-nodes-base.twilioTrigger",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        -176
+      ],
+      "id": "6f82eefc-034e-42d8-82e7-1e509370490a",
+      "name": "Twilio Trigger",
+      "webhookId": "e7d3b743-49e0-49df-9abf-e0083d81f8f7",
+      "credentials": {
+        "twilioApi": {
+          "id": "vTM9zbcO5mzo9dps",
+          "name": "Twilio account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "={{ $('Twilio Trigger').item.json.To }}",
+        "to": "={{ $('Twilio Trigger').item.json.From }}",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        416,
+        -176
+      ],
+      "id": "e73934f7-ccab-4e7d-a6bd-dc00919fc2b2",
+      "name": "Send an SMS/MMS/WhatsApp message",
+      "credentials": {
+        "twilioApi": {
+          "id": "vTM9zbcO5mzo9dps",
+          "name": "Twilio account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "example@gmail.com",
+          "mode": "list",
+          "cachedResultName": "example@gmail.com"
+        },
+        "start": "={{ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ $fromAI('End', ``, 'string') }}",
+        "useDefaultReminders": false,
+        "additionalFields": {
+          "attendees": [],
+          "description": "={{ $fromAI('Description', ``, 'string') }}",
+          "summary": "={{ $fromAI('Summary', ``, 'string') }}"
+        }
+      },
+      "id": "cfa19521-b63e-48e0-bf25-aa99e0b1345b",
+      "name": "Create event",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        512,
+        48
+      ],
+      "typeVersion": 1.3,
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "atZSKw9BnTT9qGaP",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Sample Sheet\nhttps://docs.google.com/spreadsheets/d/1zOVxpDieE7-28ohFYhyGN1ZDD95JWsPSZcRqgAotyJc/edit?usp=sharing",
+        "height": 96,
+        "width": 480
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -336,
+        -304
+      ],
+      "typeVersion": 1,
+      "id": "8b5918f2-20c1-42f6-a315-797ffb1550de",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        48
+      ],
+      "id": "369649f8-d743-46ad-8ec2-cfa0ed0269fc",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "e6laK6XdoLwxXp1u",
+          "name": "openai/gpt-oss-120b:free"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Check Availability": {
+      "ai_tool": [
+        [
+          {
+            "node": "Patient Appointment Scheduling",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Patient Appointment Scheduling",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Appointment Details": {
+      "ai_tool": [
+        [
+          {
+            "node": "Patient Appointment Scheduling",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Re-schedule Appointment": {
+      "ai_tool": [
+        [
+          {
+            "node": "Patient Appointment Scheduling",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get booking details": {
+      "ai_tool": [
+        [
+          {
+            "node": "Patient Appointment Scheduling",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update event": {
+      "ai_tool": [
+        [
+          {
+            "node": "Patient Appointment Scheduling",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Twilio Trigger": {
+      "main": [
+        [
+          {
+            "node": "Patient Appointment Scheduling",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Patient Appointment Scheduling": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create event": {
+      "ai_tool": [
+        [
+          {
+            "node": "Patient Appointment Scheduling",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Patient Appointment Scheduling",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1a9f2aba-9df6-4983-9cb3-7e4a74765e2f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9272721148ea09184b6bbb7ce6219dab088562dd450e2df8280d57c2e34c7d84"
+  },
+  "id": "PKnIG6IimYgO0fU3",
+  "tags": []
+}
